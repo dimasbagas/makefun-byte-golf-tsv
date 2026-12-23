@@ -1,0 +1,10 @@
+const fs = require('fs');
+const f = fs.readdirSync('/input')[0];
+const rows = fs.readFileSync('/input/' + f, 'utf8').split('\n');
+if (rows[rows.length - 1] === '') rows.pop();
+const key = r => (r.split('\t')[1] || '').replace(/\d+/g, m => m.replace(/^0+/, '').padStart(100, '0'));
+const keys = rows.map(key);
+const order = rows.map((_, i) => i).sort((a, b) => keys[a] < keys[b] ? -1 : keys[a] > keys[b] ? 1 : a - b);
+const sorted = order.map(i => rows[i]);
+fs.mkdirSync('/output', { recursive: true });
+fs.writeFileSync('/output/' + f.replace(/\.in$/, '.out'), sorted.join('\n') + '\n');
